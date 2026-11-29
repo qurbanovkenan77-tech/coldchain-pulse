@@ -3,6 +3,11 @@ x-app: &app
   build: .
   image: coldchain-pulse-app:local
   restart: unless-stopped
+  logging: &log-rotation
+    driver: json-file
+    options:
+      max-size: '10m'
+      max-file: '3'
   environment: &app-env
     DATABASE_URL: postgresql://coldchain:${POSTGRES_PASSWORD:?Copy .env.example to .env and set POSTGRES_PASSWORD}@postgres:5432/coldchain
     KAFKA_BOOTSTRAP_SERVERS: kafka:9092
@@ -15,6 +20,7 @@ x-app: &app
 services:
   kafka:
     image: apache/kafka:3.9.1
+    logging: *log-rotation
     restart: unless-stopped
     environment:
       KAFKA_NODE_ID: 1
@@ -41,6 +47,7 @@ services:
       retries: 18
   postgres:
     image: postgres:16.6-alpine
+    logging: *log-rotation
     restart: unless-stopped
     environment:
       POSTGRES_DB: coldchain
@@ -78,7 +85,7 @@ services:
   dashboard:
     <<: *app
     ports:
-      - '${DASHBOARD_PORT:-8501}:8501'
+      - '${DASHBOARD_BIND_ADDRESS:-0.0.0.0}:${DASHBOARD_PORT:-8501}:8501'
     healthcheck:
       test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8501/_stcore/health')"]
       interval: 10s

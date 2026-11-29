@@ -19,6 +19,16 @@ These results demonstrate the concept on one designed, seeded simulation. They d
 
 ## Public availability
 
-The public Cloudflare URL was opened in a browser and displayed actual database readings, charts and alerts without a sign-in. It is free temporary demo hosting: the laptop, Docker and tunnel must stay running. A university VM is a possible persistent alternative, but access and eligibility have not been confirmed. The supplied assignment does not name or promise a university hosting service.
+The primary dashboard now runs on an Azure for Students VM at https://coldchain-pulse-229205127.northcentralus.cloudapp.azure.com with a valid HTTPS certificate. A browser showed actual database readings, charts and alerts without sign-in. Kafka, PostgreSQL, the source and both consumers also run on that VM. The laptop containers were stopped and the Azure endpoint continued responding.
 
-Before submission, test the public URL from your phone on mobile data and arrange availability throughout grading. A successful temporary demo is not proof of always-on hosting.
+The cloud deployment independently passed all six application/integration tests and a 310-second unattended stream observation. See the Azure evidence files below for measured results. GitHub's independent end-to-end workflow also completed successfully.
+
+Student credit is consumed while the VM runs. The Azure spending limit was verified **On** before deployment and again after deployment. The dashboard stops being available if the VM is deallocated or credit is exhausted. The earlier Cloudflare tunnel was only a local preview and has been retired; use the Azure URL for submission.
+
+### Azure live-run evidence
+
+The Azure observer recorded **310 seconds**, with raw rows growing from **56 to 1,288** and derived rows growing from **56 to 1,288**. The largest sampled recent p95 database ingestion latency was **0.230 seconds**. All freshness, growth, sensor-presence and alert checks passed.
+
+- [Azure observation log](evidence/azure-live-run.jsonl)
+- [Azure application/integration tests](evidence/azure-tests.txt)
+- [Azure consumer group offsets](evidence/azure-consumer-groups.txt)

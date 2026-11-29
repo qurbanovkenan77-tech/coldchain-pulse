@@ -1,6 +1,6 @@
 # ColdChain Pulse
 
-**[Open the live dashboard](https://begin-roll-classification-activity.trycloudflare.com)** · Free temporary demo; requires the source laptop and tunnel to remain online. See [DEPLOYMENT.md](DEPLOYMENT.md) before submitting.
+**[Open the live dashboard](https://coldchain-pulse-229205127.northcentralus.cloudapp.azure.com)** · Hosted on an Azure for Students Linux VM with HTTPS. The pipeline runs independently of the development laptop. Hosting consumes student credit and stops if the protected credit is exhausted. See [DEPLOYMENT.md](DEPLOYMENT.md).
 
 A refrigerated-depot operations dashboard that identifies warming cargo before a sustained temperature excursion. Eight simulated sensors send correlated readings through a real Apache Kafka broker; two independent consumers persist observations and causal analytics in PostgreSQL. Streamlit reads only PostgreSQL and refreshes every two seconds.
 
@@ -58,7 +58,7 @@ flowchart LR
     A --> D[(PostgreSQL sensor_analytics)]
     E --> U["Streamlit\nrefresh every 2 seconds"]
     D --> U
-    U --> T[Optional public HTTPS tunnel]
+    U --> T["Caddy HTTPS proxy on Azure VM"]
 ```
 
 - **Producer:** serializes each event as JSON, requires acknowledgements and enables Kafka producer idempotence. Failed deliveries stop the process rather than claiming success.
@@ -132,7 +132,7 @@ docker compose exec -T postgres psql -U coldchain -d coldchain -c '\d sensor_eve
 docker compose exec -T postgres psql -U coldchain -d coldchain -c 'SELECT count(*) FROM sensor_events; SELECT count(*) FROM sensor_analytics;'
 ```
 
-Follow [DEMO.md](DEMO.md) for the presentation and [DEPLOYMENT.md](DEPLOYMENT.md) for the required public URL. Measured results and remaining submission steps are in [RESULTS.md](RESULTS.md).
+The submitted public dashboard runs on Azure; the optional Cloudflare profile remains available for temporary local previews. Follow [DEMO.md](DEMO.md) for the presentation and [DEPLOYMENT.md](DEPLOYMENT.md) for hosting details. Measured results and remaining submission steps are in [RESULTS.md](RESULTS.md).
 
 ## 7. Dashboard rubric checklist
 

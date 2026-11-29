@@ -1,0 +1,11 @@
+[Unit]
+Description=Deallocate the assignment VM at its approved credit-saving cutoff
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/sbin/coldchain-stop-vm.py
+Restart=on-failure
+RestartSec=60

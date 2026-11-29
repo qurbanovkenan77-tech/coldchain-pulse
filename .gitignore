@@ -9,3 +9,7 @@ evidence/*.json
 evidence/*.jsonl
 !evidence/verified-live-run.jsonl
 !evidence/model-evaluation.json
+
+!evidence/azure-live-run.jsonl
+
+!evidence/cutoff-summary.json

@@ -2,7 +2,9 @@
 
 The application runs with a real Apache Kafka 3.9.1 broker, PostgreSQL 16.6, and Python 3.12 containers. All six source/model, real-database replay, and Streamlit rendering tests passed. See [test output](evidence/tests.txt), [topic configuration](evidence/topic.txt), and [consumer group offsets](evidence/consumer-groups.txt).
 
-A final uninterrupted 310-second observation is being collected in `evidence/verified-live-run.jsonl`. Measured totals will be inserted after it completes. An earlier startup/reconfiguration observation failed freshness, monotonic-count, and latency checks, so it is not used as successful evidence. Startup backlog can take longer than steady-state events to arrive.
+The final **310-second unattended observation passed every check**. Raw rows grew from **1,112 to 2,344**, and derived rows grew from **1,112 to 2,344**. Eight sensors remained present; both streams stayed fresh at every ten-second sample. The largest recorded one-minute p95 database ingestion latency was **0.019 seconds**. At the end, the stored history contained **62 threshold-alert readings** and **10 sequence-anomaly readings**. Alert counts refer to readings, not distinct incidents. The dashboard's two-second refresh adds polling delay beyond storage latency.
+
+See the complete [observation log](evidence/verified-live-run.jsonl). This is a local live-stack measurement, not the GitHub Actions run. The GitHub workflow independently builds and tests the stack; its status is visible in the repository's Actions tab. An earlier startup/reconfiguration observation failed freshness, monotonic-count, and latency checks, so it is not used as successful evidence. Startup backlog can take longer than steady-state events to arrive.
 
 ## Sequential-model evaluation
 

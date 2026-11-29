@@ -4,6 +4,8 @@
 
 A refrigerated-depot operations dashboard that identifies warming cargo before a sustained temperature excursion. Eight simulated sensors send correlated readings through a real Apache Kafka broker; two independent consumers persist observations and causal analytics in PostgreSQL. Streamlit reads only PostgreSQL and refreshes every two seconds.
 
+![Public Streamlit dashboard with live telemetry](evidence/public-dashboard.png)
+
 ## 1. Run it
 
 Install Docker Desktop (Mac/Windows) or Docker Engine with the Compose plugin (Linux). Start Docker. Allow roughly 4 GB available memory and several GB of disk. No Python installation or data API key is required.

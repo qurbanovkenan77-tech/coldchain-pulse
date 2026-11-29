@@ -1,0 +1,14 @@
+{
+  "seed": 77,
+  "cycles": 10,
+  "events": 9600,
+  "incidents": 20,
+  "incidents_with_sequence_alert": 20,
+  "median_detection_delay_batches": 0,
+  "incidents_sequence_precedes_threshold": 16,
+  "incidents_with_both_alert_types": 16,
+  "normal_readings_after_warmup": 9060,
+  "sequence_alerts_on_normal_labels": 1,
+  "normal_label_alert_rate": 0.00011037527593818985,
+  "notes": "Normal labels include post-incident recovery. Seeded synthetic results do not estimate real-world accuracy."
+}

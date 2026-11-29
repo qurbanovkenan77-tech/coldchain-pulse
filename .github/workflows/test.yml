@@ -1,0 +1,36 @@
+name: Pipeline checks
+on: [push, pull_request]
+jobs:
+  end-to-end:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start real Kafka and PostgreSQL pipeline
+        run: bash scripts/start.sh
+      - name: Wait for dashboard and consumers
+        run: |
+          for i in $(seq 1 60); do
+            if curl -fsS http://localhost:8501/_stcore/health >/dev/null; then
+              sleep 15
+              exit 0
+            fi
+            sleep 3
+          done
+          exit 1
+      - name: Unit and integration checks
+        run: docker compose exec -T -e RUN_DB_TESTS=1 dashboard python -m unittest discover -s tests -v
+      - name: Verify five minutes of live flow
+        run: docker compose exec -T dashboard python -m scripts.verify_live --seconds 310 | tee evidence/live-run.jsonl
+        shell: bash --noprofile --norc -eo pipefail {0}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-pipeline-evidence
+          path: evidence/live-run.jsonl
+      - name: Diagnostics
+        if: failure()
+        run: docker compose logs --tail 100
+      - name: Stop containers
+        if: always()
+        run: docker compose down

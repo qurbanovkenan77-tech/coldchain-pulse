@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.streamlit/secrets.toml
+.pytest_cache/
+evidence/*.json
+!evidence/.gitkeep
+evidence/*.jsonl
+!evidence/verified-live-run.jsonl
+!evidence/model-evaluation.json

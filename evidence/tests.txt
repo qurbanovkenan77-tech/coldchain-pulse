@@ -1,0 +1,45 @@
+test_live_dashboard_renders_metrics_and_charts (test_dashboard.DashboardTests.test_live_dashboard_renders_metrics_and_charts) ... 2026-11-29 20:05:55.837 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+/usr/local/lib/python3.12/site-packages/streamlit/time_util.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  seconds: float = pd.Timedelta(t).total_seconds()
+/app/dashboard.py:48: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  cols[1].metric("Active sensors · last 10s", raw[raw.occurred_at > pd.Timestamp.now(tz="UTC")-pd.Timedelta(seconds=10)].sensor_id.nunique())
+/usr/local/lib/python3.12/site-packages/streamlit/elements/vega_charts.py:360: AltairDeprecationWarning:
+Deprecated since `altair=5.5.0`. Use altair.theme instead.
+Most cases require only the following change:
+
+    # Deprecated
+    alt.themes.enable('quartz')
+
+    # Updated
+    alt.theme.enable('quartz')
+
+If your code registers a theme, make the following change:
+
+    # Deprecated
+    def custom_theme():
+        return {'height': 400, 'width': 700}
+    alt.themes.register('theme_name', custom_theme)
+    alt.themes.enable('theme_name')
+
+    # Updated
+    @alt.theme.register('theme_name', enable=True)
+    def custom_theme():
+        return alt.theme.ThemeConfig(
+            {'height': 400, 'width': 700}
+        )
+
+See the updated User Guide for further details:
+    https://altair-viz.github.io/user_guide/api.html#theme
+    https://altair-viz.github.io/user_guide/customization.html#chart-themes
+  with alt.themes.enable("none") if alt.themes.active == "default" else nullcontext():  # type: ignore[attr-defined,unused-ignore]
+ok
+test_replaying_id_does_not_duplicate_or_advance_model (test_database.ReplayTests.test_replaying_id_does_not_duplicate_or_advance_model) ... ok
+test_generated_sequence_detects_incident (test_pipeline.ModelTests.test_generated_sequence_detects_incident) ... ok
+test_threshold_in_warmup (test_pipeline.ModelTests.test_threshold_in_warmup) ... ok
+test_warmup_causal_prediction_spike_and_recovery (test_pipeline.ModelTests.test_warmup_causal_prediction_spike_and_recovery) ... ok
+test_long_stream_is_unique_and_has_realistic_incidents (test_pipeline.SourceTests.test_long_stream_is_unique_and_has_realistic_incidents) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.508s
+
+OK

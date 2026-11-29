@@ -23,7 +23,8 @@ def main():
         raise ValueError('Cutoff must include a timezone')
     if not args.dry_run and datetime.now(timezone.utc) < cutoff:
         raise RuntimeError('Refusing to deallocate before the configured cutoff')
-    query = urllib.parse.urlencode({'api-version': '2018-02-01', 'resource': 'https://management.azure.com/'})
+    # Use AzureCloud's activeDirectoryResourceId for a Resource Manager token.
+    query = urllib.parse.urlencode({'api-version': '2018-02-01', 'resource': 'https://management.core.windows.net/'})
     req = urllib.request.Request('http://169.254.169.254/metadata/identity/oauth2/token?' + query, headers={'Metadata': 'true'})
     metadata = urllib.request.build_opener(urllib.request.ProxyHandler({}))
     with metadata.open(req, timeout=30) as response:

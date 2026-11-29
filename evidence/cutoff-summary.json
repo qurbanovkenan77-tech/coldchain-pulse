@@ -1,0 +1,13 @@
+{
+  "verified_at_utc": "2026-11-29T21:14:06.763668+00:00",
+  "vm": "coldchain-vm",
+  "timer": "coldchain-cutoff.timer",
+  "active": true,
+  "cutoff_utc": "2027-01-01T05:00:00Z",
+  "cutoff_new_york": "2027-01-01T00:00:00-05:00",
+  "dry_run": "PASS",
+  "deallocation_requested_during_test": false,
+  "identity_permission_scope": "Only this VM: read, instance-status read, deallocate",
+  "retains_disk_and_public_ip": true,
+  "residual_storage_and_network_credit_usage": true
+}

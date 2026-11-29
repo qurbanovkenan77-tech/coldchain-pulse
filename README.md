@@ -6,6 +6,8 @@ A refrigerated-depot operations dashboard that identifies warming cargo before a
 
 ![Public Streamlit dashboard with live telemetry](evidence/public-dashboard.png)
 
+**Scheduled hosting cutoff:** January 1, 2027 at 00:00 New York time, after December 31. The active server timer deallocates the VM; the dashboard will be offline after that cutoff. [Cutoff verification](evidence/cutoff-summary.json).
+
 ## 1. Run it
 
 Install Docker Desktop (Mac/Windows) or Docker Engine with the Compose plugin (Linux). Start Docker. Allow roughly 4 GB available memory and several GB of disk. No Python installation or data API key is required.

@@ -32,3 +32,9 @@ The Azure observer recorded **310 seconds**, with raw rows growing from **56 to 
 - [Azure observation log](evidence/azure-live-run.jsonl)
 - [Azure application/integration tests](evidence/azure-tests.txt)
 - [Azure consumer group offsets](evidence/azure-consumer-groups.txt)
+
+### Automatic cutoff verification
+
+The VM's systemd timer is enabled and active, with its next run confirmed as **2027-01-01 05:00 UTC**, equivalent to **January 1 at midnight in New York**, immediately after December 31. A live managed-identity dry run passed without invoking deallocation. A separate guard test confirmed that an early deallocation attempt is refused before network access. No destructive shutdown was performed during testing. [Verification summary](evidence/cutoff-summary.json).
+
+The identity has read/status/deallocate permissions scoped only to the assignment VM. Deallocation stops VM compute consumption; the retained disk and public IP can continue consuming credit.

@@ -18,7 +18,7 @@ cd coldchain-pulse
 bash scripts/start.sh
 ```
 
-The script creates an ignored `.env` containing a random database password and runs `docker compose up -d --build`. On a first run it downloads images and packages. Wait for `docker compose ps` to show healthy Kafka, PostgreSQL, and dashboard containers. Initialization services intentionally exit with code 0. Open **http://localhost:8501**. On the development laptop port 8501 was occupied, so its `.env` uses **http://localhost:8502**.
+The script creates an ignored `.env` containing a random database password and runs `docker compose up -d --build`. On a first run it downloads images and packages. Wait for `docker compose ps` to show healthy Kafka, PostgreSQL, and dashboard containers. Initialization services intentionally exit with code 0. Open **http://localhost:8501**.
 
 If needed, edit `DASHBOARD_PORT=8502` in `.env` and run `docker compose up -d dashboard`. Containers still communicate using internal port 8501. Both consumers start automatically. To start only the producer after initial setup: `docker compose up -d producer`.
 
@@ -88,7 +88,7 @@ score[t] = abs(x[t] - f[t]) / sqrt(max(v[t], 0.04))
 
 First forecast equals the first observation, initial variance is 0.25, and the first 20 readings are warm-up. After warm-up, a score ≥3 produces a sequence anomaly. The current reading cannot influence its own forecast or scoring variance. State is loaded from committed analytics rows, so it survives consumer restarts. The model can alert to a sudden change before the absolute threshold is crossed; normal variability can also cause alerts. The dashboard plots saved actuals, rolling means, forecasts, and anomaly scores and shows timestamped alert reasons.
 
-This is an online statistical sequential model; no claim is made that it is a trained neural network or Apache Flink. It is an interpretable optional extension beyond the base threshold rule. It can miss slow drift as the baseline adapts, is sensitive to the smoothing parameter, and has no guaranteed false-positive rate. Synthetic scenario labels provide controlled examples, not evidence of accuracy on real deployments. The 2–8 °C range is an illustrative policy, not food safety advice.
+This online statistical sequential model extends the base threshold rule. It can miss slow drift as the baseline adapts, is sensitive to the smoothing parameter, and has no guaranteed false-positive rate. Synthetic scenario labels provide controlled examples, not evidence of accuracy on real deployments. The 2–8 °C range is an illustrative policy, not food safety advice.
 
 ## 5. Delivery guarantees and failure behavior
 
@@ -134,9 +134,9 @@ docker compose exec -T postgres psql -U coldchain -d coldchain -c '\d sensor_eve
 docker compose exec -T postgres psql -U coldchain -d coldchain -c 'SELECT count(*) FROM sensor_events; SELECT count(*) FROM sensor_analytics;'
 ```
 
-The submitted public dashboard runs on Azure; the optional Cloudflare profile remains available for temporary local previews. Follow [DEMO.md](DEMO.md) for the presentation and [DEPLOYMENT.md](DEPLOYMENT.md) for hosting details. Measured results and remaining submission steps are in [RESULTS.md](RESULTS.md).
+Follow [DEMO.md](DEMO.md) for the presentation, [DEPLOYMENT.md](DEPLOYMENT.md) for Azure operations, and [RESULTS.md](RESULTS.md) for measured outcomes.
 
-## 7. Dashboard rubric checklist
+## 7. Assignment coverage
 
 | Criterion | Implementation and evidence |
 |---|---|
@@ -147,8 +147,6 @@ The submitted public dashboard runs on Azure; the optional Cloudflare profile re
 | Streamlit (20) | Automatic 2s refresh; four metrics; five charts; derived results plotted and alert table; public URL must remain reachable |
 | Repository / README (5) | Runnable Compose setup, source story, architecture diagram, outcomes, ignored secrets and `.env.example` |
 | Optional extension (up to 15) | Integrated causal sequential anomaly model with forecast/error charts, tests, interpretation and limitations |
-
-The checklist maps implementation to the supplied rubric; grading remains the instructor's decision.
 
 ## 8. Operations and troubleshooting
 
@@ -163,7 +161,7 @@ The checklist maps implementation to the supplied rubric; grading remains the in
 
 ## References
 
-- Course Kafka session: https://androidilicious.github.io/kafka-session/ (provided in assignment; unavailable from the development browser during implementation).
+- Course Kafka session: https://androidilicious.github.io/kafka-session/.
 - [Apache Kafka official Docker quick start](https://kafka.apache.org/39/getting-started/quickstart/).
 - [Streamlit automatic fragment reruns](https://docs.streamlit.io/develop/api-reference/execution-flow/st.fragment).
 - [Streamlit Docker deployment](https://docs.streamlit.io/deploy/tutorials/docker).

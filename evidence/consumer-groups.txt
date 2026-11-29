@@ -1,9 +1,0 @@
-
-GROUP                  TOPIC                  PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
-coldchain-analytics-v1 coldchain.telemetry.v1 1          752             752             0               rdkafka-37147510-dc1f-4672-b936-bed7ca547f2d /172.21.0.4     rdkafka
-coldchain-analytics-v1 coldchain.telemetry.v1 2          376             376             0               rdkafka-37147510-dc1f-4672-b936-bed7ca547f2d /172.21.0.4     rdkafka
-coldchain-analytics-v1 coldchain.telemetry.v1 0          376             376             0               rdkafka-37147510-dc1f-4672-b936-bed7ca547f2d /172.21.0.4     rdkafka
-GROUP                TOPIC                  PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
-coldchain-storage-v1 coldchain.telemetry.v1 1          752             752             0               rdkafka-0148898a-9bea-415f-8df1-5d7854071710 /172.21.0.7     rdkafka
-coldchain-storage-v1 coldchain.telemetry.v1 2          376             376             0               rdkafka-0148898a-9bea-415f-8df1-5d7854071710 /172.21.0.7     rdkafka
-coldchain-storage-v1 coldchain.telemetry.v1 0          376             376             0               rdkafka-0148898a-9bea-415f-8df1-5d7854071710 /172.21.0.7     rdkafka

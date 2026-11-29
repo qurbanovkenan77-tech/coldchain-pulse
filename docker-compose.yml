@@ -91,14 +91,7 @@ services:
       interval: 10s
       timeout: 5s
       retries: 12
-  tunnel:
-    image: cloudflare/cloudflared:latest
-    profiles: [share]
-    restart: unless-stopped
-    command: [tunnel, --no-autoupdate, --protocol, http2, --url, 'http://dashboard:8501']
-    depends_on:
-      dashboard:
-        condition: service_healthy
+
 volumes:
   kafka-data:
   postgres-data:
